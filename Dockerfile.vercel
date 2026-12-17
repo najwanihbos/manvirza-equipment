@@ -1,0 +1,17 @@
+FROM php:8.3-apache
+
+RUN docker-php-ext-install pdo_mysql mysqli \
+    && a2enmod rewrite headers
+
+WORKDIR /var/www/html
+COPY . /var/www/html/
+
+RUN mkdir -p /var/www/html/assets/uploads/equipment \
+             /var/www/html/assets/uploads/handover \
+             /var/www/html/assets/uploads/kb \
+             /var/www/html/assets/uploads/proofs \
+    && chown -R www-data:www-data /var/www/html/assets/uploads \
+    && printf "ServerName localhost\n\n<DirectoryMatch \"^/var/www/html/(config|database|includes|modules)\">\n    Require all denied\n</DirectoryMatch>\n" > /etc/apache2/conf-available/manvirza.conf \
+    && a2enconf manvirza
+
+EXPOSE 80

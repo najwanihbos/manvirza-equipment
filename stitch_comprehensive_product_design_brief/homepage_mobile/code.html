@@ -1,0 +1,336 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MANVIRZA Equipment — Mobile Homepage</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-slate': '#1E2E3A',
+        'brand-obsidian': '#0F172A',
+        'tungsten-amber': '#B45309',
+        'tungsten-amber-bright': '#D97706',
+        'optical-cobalt': '#0284C7',
+        'success': '#065F46',
+        'on-success': '#FFFFFF',
+        'success-container': '#ECFDF5',
+        'on-success-container': '#065F46',
+        'warning': '#92400E',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFFBEB',
+        'on-warning-container': '#92400E',
+        'info': '#1E40AF',
+        'on-info': '#FFFFFF',
+        'info-container': '#EFF6FF',
+        'on-info-container': '#1E40AF',
+        'light-primary': '#081925',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1E2E3A',
+        'light-on-primary-container': '#D3E5F5',
+        'light-secondary': '#006398',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E7F2FF',
+        'light-on-secondary-container': '#00476E',
+        'light-tertiary': '#B45309',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEDE5',
+        'light-on-tertiary-container': '#763300',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9FA',
+        'light-on-background': '#1B1C1C',
+        'light-surface': '#FBF9FA',
+        'light-surface-dim': '#DBD9DA',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F4',
+        'light-surface-container': '#EFEDEE',
+        'light-surface-container-high': '#EAE8E8',
+        'light-surface-container-highest': '#E4E2E3',
+        'light-on-surface': '#1B1C1C',
+        'light-surface-variant': '#E0E3E8',
+        'light-on-surface-variant': '#43474B',
+        'light-outline': '#74777C',
+        'light-outline-variant': '#C3C7CB',
+        'light-inverse-surface': '#303031',
+        'light-inverse-on-surface': '#F2F0F1',
+        'light-inverse-primary': '#B8C9D8',
+        'dark-primary': '#B8C9D8',
+        'dark-on-primary': '#22323E',
+        'dark-primary-container': '#1E2E3A',
+        'dark-on-primary-container': '#D3E5F5',
+        'dark-secondary': '#93CCFF',
+        'dark-on-secondary': '#003351',
+        'dark-secondary-container': '#004B73',
+        'dark-on-secondary-container': '#E7F2FF',
+        'dark-tertiary': '#FFB68E',
+        'dark-on-tertiary': '#532200',
+        'dark-tertiary-container': '#4D1F00',
+        'dark-on-tertiary-container': '#FFDBCA',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131314',
+        'dark-on-background': '#E4E2E3',
+        'dark-surface': '#131314',
+        'dark-surface-dim': '#131314',
+        'dark-surface-bright': '#39393A',
+        'dark-surface-container-lowest': '#0D0E0F',
+        'dark-surface-container-low': '#1B1C1C',
+        'dark-surface-container': '#1F2021',
+        'dark-surface-container-high': '#292A2B',
+        'dark-surface-container-highest': '#343536',
+        'dark-on-surface': '#E4E2E3',
+        'dark-surface-variant': '#43474B',
+        'dark-on-surface-variant': '#C3C7CB',
+        'dark-outline': '#8D9196',
+        'dark-outline-variant': '#43474B',
+        'dark-inverse-surface': '#E4E2E3',
+        'dark-inverse-on-surface': '#303031',
+        'dark-inverse-primary': '#50606E',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '10px',
+        'lg': '14px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Red+Hat+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="min-h-[884px] bg-light-surface text-light-on-surface font-body antialiased" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <!-- Mobile Top Navigation -->
+  <header class="sticky top-0 z-40 border-b border-light-outline-variant bg-light-surface-container-lowest">
+    <div class="flex items-center justify-between gap-3 px-4 py-3">
+      <a href="#beranda" class="flex items-center">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrByr1Q-L0XyuZz8lOljymTxFt6bGYljNB9AuDoI4JJWKVBPFKcJ7UjYX7ho5Fq926leFMygh05_e11-27pEgb6dkdPSoJ3syIIGsPmZ8axm--Enk92eKviC-PtvZe2wHS04svvOjH3Y1CPo2WML_O8Uo-6g7-ePhcNx4J_ywutFcQMxPlYzBNnHDKiNcTVc6gy598EUslBmKzTFrv3nblcZjBTfgkgRrqj6R6TGaOxxvsOVgzqNnVTWaM27" alt="Manvirza Media Sinema" class="h-8 w-auto object-contain">
+      </a>
+
+      <div class="flex items-center gap-2">
+        <a href="#keranjang" aria-label="Keranjang penyewaan, 2 item" class="relative inline-flex h-10 w-10 items-center justify-center rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_bag</span>
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-1.5 -right-1.5 inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-tungsten-amber px-1 text-light-on-tertiary">
+            <span data-design-text-token="label-sm" class="text-label-sm font-mono">2</span>
+          </span>
+        </a>
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Buka menu navigasi" class="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Mobile Hero Showcase -->
+    <section class="bg-brand-obsidian text-dark-on-surface px-4 py-8 flex flex-col gap-5">
+      <div class="inline-flex w-fit items-center gap-1.5 rounded-sm bg-brand-slate px-2.5 py-1 text-light-on-primary-container border border-dark-outline-variant">
+        <span class="material-symbols-outlined text-[14px] text-tungsten-amber-bright" aria-hidden="true">verified</span>
+        <span data-design-text-token="label-sm" class="text-label-sm">Sleman, Yogyakarta</span>
+      </div>
+
+      <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-dark-on-surface text-balance">
+        Peralatan Produksi Siap Pakai dengan Ketersediaan Terjadwal.
+      </h1>
+
+      <div class="overflow-hidden rounded-md border border-dark-outline-variant bg-brand-slate">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDVrivMBTAU0c9Tou7FpYv60CfoyqlPbyoJUpX_asSZHRysBPRbe_7QhBtuj1cegeH6r1Uvpkg4eJ2Ljk9ncJ8RAIlqRsBu0ksXChHe4Ru1B6zDcPHuyDOD89CCL033hdg1uegK6T5DtKjK4V2huvRQhlqawhEmgst2Rb8MnwR3mFYTWxmwb5E6OhSN8ztwmd86hHwwMpO4IQarg_0Ab2SIrJdNBl6cy9NU88a_iLFr7SAYIGuZSgwp764" alt="Rig kamera sinema digital di studio Manvirza Media Sinema" class="aspect-[16/9] w-full object-cover">
+      </div>
+
+      <!-- Mobile Quick Availability Checker -->
+      <form action="#katalog" class="rounded-md bg-light-surface-container-lowest p-4 text-light-on-surface shadow-lg flex flex-col gap-3">
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1">
+          <span data-design-text-token="label-md" class="text-label-md text-light-on-surface">Cari Peralatan</span>
+          <div class="relative flex items-center">
+            <span aria-hidden="true" class="material-symbols-outlined absolute left-3 text-[18px] text-light-outline">search</span>
+            <input type="search" placeholder="Sony FX3, Aputure, Mic..." class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest pl-9 pr-3 py-2 text-body-sm text-light-on-surface placeholder:text-light-outline">
+          </div>
+        </label>
+        <div class="grid grid-cols-2 gap-2.5">
+          <label class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface">Mulai</span>
+            <input type="date" value="2026-12-05" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-2 py-2 font-mono text-mono-sm text-light-on-surface">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface">Selesai</span>
+            <input type="date" value="2026-12-07" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-2 py-2 font-mono text-mono-sm text-light-on-surface">
+          </label>
+        </div>
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center rounded-sm bg-tungsten-amber px-4 py-2.5 text-light-on-tertiary shadow-sm">
+          <span data-design-text-token="label-lg" class="text-label-lg">Cek Ketersediaan</span>
+        </button>
+      </form>
+    </section>
+
+    <!-- Active Promo Banner -->
+    <section class="border-b border-light-outline-variant bg-light-tertiary-container px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-[18px] text-tungsten-amber shrink-0" aria-hidden="true">local_offer</span>
+        <p data-design-text-token="body-sm" class="text-body-sm text-light-on-tertiary-container">
+          Diskon <span class="font-mono font-semibold">15%</span> Paket Mahasiswa s/d 31 Des
+        </p>
+      </div>
+      <a href="#promo" class="text-label-md text-light-on-tertiary-container underline shrink-0">Detail</a>
+    </section>
+
+    <!-- Mobile Categories -->
+    <section class="px-4 py-8 flex flex-col gap-4">
+      <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-brand-slate">Kategori Peralatan</h2>
+      <div class="grid grid-cols-2 gap-3">
+        <a href="#kamera" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="flex flex-col gap-2 rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-3.5">
+          <div class="flex h-10 w-10 items-center justify-center rounded-sm bg-brand-slate text-light-on-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">videocam</span>
+          </div>
+          <h3 data-design-text-token="label-lg" class="text-label-lg text-light-on-surface">Kamera &amp; Lensa</h3>
+          <p data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant">14 unit siap</p>
+        </a>
+        <a href="#lighting" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="flex flex-col gap-2 rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-3.5">
+          <div class="flex h-10 w-10 items-center justify-center rounded-sm bg-brand-slate text-light-on-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">wb_incandescent</span>
+          </div>
+          <h3 data-design-text-token="label-lg" class="text-label-lg text-light-on-surface">Lighting &amp; Grip</h3>
+          <p data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant">22 unit siap</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- Mobile Featured Equipment -->
+    <section class="bg-light-surface-container-low border-y border-light-outline-variant px-4 py-8 flex flex-col gap-4">
+      <div class="flex items-center justify-between">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-brand-slate">Peralatan Unggulan</h2>
+        <a href="#katalog" class="text-label-md text-light-secondary">Lihat Semua</a>
+      </div>
+
+      <div class="flex flex-col gap-4">
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="flex flex-col overflow-hidden rounded-md border border-light-outline-variant bg-light-surface-container-lowest shadow-xs">
+          <div class="relative aspect-[4/3] w-full bg-light-surface-container-low">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCr17dO5MipJ8c9_384dKRHHMkAkCI2K6hG7UiIY9RFrmnw2VkxAQHPhuSAPeyliKxyI7K9V2pegoXsI7E4C149QhbRTkJLFI62uMDUi4SpQoZbn6vOT2CZxmE6sncKO8Lcid6SueKGgyduos2IxNGyW-8QgClK51AU3HpB7zOGXVkJFkH22tLkN83cqGIwU6Ey2X3h09oCBIoFFrcvHfQnDr6VSQL9-Y2wcQ4Rwg-oxKpYfxh1KsUw" alt="Kamera Sony FX3 Full-Frame Cinema" class="h-full w-full object-cover">
+            <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-sm bg-success-container px-2.5 py-1 text-on-success-container border border-success/20">
+              <span class="h-1.5 w-1.5 rounded-full bg-success" aria-hidden="true"></span>
+              <span data-design-text-token="label-sm" class="text-label-sm">Tersedia (2 unit)</span>
+            </span>
+          </div>
+          <div class="p-4 flex flex-col gap-3">
+            <header>
+              <span data-design-text-token="label-sm" class="text-label-sm text-light-secondary uppercase">Kamera Sinema</span>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Sony FX3 Full-Frame</h3>
+            </header>
+            <p data-design-text-token="mono-md" class="font-mono text-mono-md text-brand-slate font-semibold tabular-nums">
+              Rp 450.000 <span data-design-text-token="body-sm" class="font-body text-body-sm font-normal text-light-on-surface-variant">/ hari</span>
+            </p>
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center rounded-sm bg-tungsten-amber px-3 py-2.5 text-light-on-tertiary">
+              <span data-design-text-token="label-lg" class="text-label-lg">+ Keranjang</span>
+            </button>
+          </div>
+        </article>
+
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="flex flex-col overflow-hidden rounded-md border border-light-outline-variant bg-light-surface-container-lowest shadow-xs">
+          <div class="relative aspect-[4/3] w-full bg-light-surface-container-low">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA0LdrIAr9zrUvkDdYpn3Vp1EjdMo1VEgQh0cMPTOQcnzrgKXErZfA2uwmp9Y7gD7x7pA4tt5XqM9tUl_Xfu55P1Axo84FjSZQsSJainGgI6PRq32RoSSQyxTf27_pdFnqgFOC3PX4UriA5aV7m-CroF9KFnuuHg-xWYWYq3DdDs1tnPlHIeLCvAh7qZ2FD7fMopPD71z4ykoq1sHqkdAHjC0p8wVosiHxgZPFC4AKmJtFeIZii65MYOP917g" alt="Lampu Studio Aputure 300d II LED" class="h-full w-full object-cover">
+            <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-sm bg-warning-container px-2.5 py-1 text-on-warning-container border border-warning/20">
+              <span class="h-1.5 w-1.5 rounded-full bg-warning" aria-hidden="true"></span>
+              <span data-design-text-token="label-sm" class="text-label-sm">Sisa 1 unit</span>
+            </span>
+          </div>
+          <div class="p-4 flex flex-col gap-3">
+            <header>
+              <span data-design-text-token="label-sm" class="text-label-sm text-light-secondary uppercase">Lighting</span>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Aputure LS C300d II</h3>
+            </header>
+            <p data-design-text-token="mono-md" class="font-mono text-mono-md text-brand-slate font-semibold tabular-nums">
+              Rp 300.000 <span data-design-text-token="body-sm" class="font-body text-body-sm font-normal text-light-on-surface-variant">/ hari</span>
+            </p>
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center rounded-sm bg-tungsten-amber px-3 py-2.5 text-light-on-tertiary">
+              <span data-design-text-token="label-lg" class="text-label-lg">+ Keranjang</span>
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- AI Assistant Card -->
+    <section class="px-4 py-8">
+      <div class="rounded-lg bg-brand-slate p-5 text-light-on-primary flex flex-col gap-3">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-[20px] text-dark-secondary" aria-hidden="true">smart_toy</span>
+          <span data-design-text-token="label-md" class="text-label-md text-dark-secondary">AI Assistant Manvirza</span>
+        </div>
+        <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-primary">Butuh info SOP atau rekomendasi alat?</h3>
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-2 rounded-sm bg-light-surface-container-lowest px-4 py-2.5 text-brand-slate">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+          <span data-design-text-token="label-lg" class="text-label-lg">Mulai Tanya AI</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-brand-obsidian text-dark-on-surface px-4 py-8 flex flex-col gap-4 border-t border-dark-outline-variant">
+    <img src="https://lh3.googleusercontent.com/aida/ALJJyrDCNFgUdiQ07yB5YbppvjiBKsxbKD0wjLCyAV2q69WFSZG3ITN2uUCpdW5ZZN9xL2nGXVXaMOlZ8DPH7xhVplftVALj5FMSKycWZAQm3yCnu_ABMrDRCq7W2OoZRUh50IalHrnEXrEjEPQBYki0Kstd57A_YXI-h2QDXls2szH24n0YGtKeEeD0Z99np1_LW073pQ5hguSifoM6WVIhRUu3Z2GHBTHuQXdGBtf9QulrlyzvSBqe9IoRlPo" alt="Manvirza Media Sinema" class="h-8 w-auto object-contain self-start">
+    <p data-design-text-token="body-sm" class="text-body-sm text-dark-on-surface-variant">
+      Jl. Srikandi No. 9, Mlati, Sleman, D.I. Yogyakarta · <span class="font-mono">+62 815-3333-8083</span>
+    </p>
+  </footer>
+
+
+</body></html>

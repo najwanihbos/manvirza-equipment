@@ -1,0 +1,241 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout — MANVIRZA Mobile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-slate': '#1E2E3A',
+        'brand-obsidian': '#0F172A',
+        'tungsten-amber': '#B45309',
+        'tungsten-amber-bright': '#D97706',
+        'optical-cobalt': '#0284C7',
+        'success': '#065F46',
+        'on-success': '#FFFFFF',
+        'success-container': '#ECFDF5',
+        'on-success-container': '#065F46',
+        'warning': '#92400E',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFFBEB',
+        'on-warning-container': '#92400E',
+        'info': '#1E40AF',
+        'on-info': '#FFFFFF',
+        'info-container': '#EFF6FF',
+        'on-info-container': '#1E40AF',
+        'light-primary': '#081925',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1E2E3A',
+        'light-on-primary-container': '#D3E5F5',
+        'light-secondary': '#006398',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E7F2FF',
+        'light-on-secondary-container': '#00476E',
+        'light-tertiary': '#B45309',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEDE5',
+        'light-on-tertiary-container': '#763300',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9FA',
+        'light-on-background': '#1B1C1C',
+        'light-surface': '#FBF9FA',
+        'light-surface-dim': '#DBD9DA',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F4',
+        'light-surface-container': '#EFEDEE',
+        'light-surface-container-high': '#EAE8E8',
+        'light-surface-container-highest': '#E4E2E3',
+        'light-on-surface': '#1B1C1C',
+        'light-surface-variant': '#E0E3E8',
+        'light-on-surface-variant': '#43474B',
+        'light-outline': '#74777C',
+        'light-outline-variant': '#C3C7CB',
+        'light-inverse-surface': '#303031',
+        'light-inverse-on-surface': '#F2F0F1',
+        'light-inverse-primary': '#B8C9D8',
+        'dark-primary': '#B8C9D8',
+        'dark-on-primary': '#22323E',
+        'dark-primary-container': '#1E2E3A',
+        'dark-on-primary-container': '#D3E5F5',
+        'dark-secondary': '#93CCFF',
+        'dark-on-secondary': '#003351',
+        'dark-secondary-container': '#004B73',
+        'dark-on-secondary-container': '#E7F2FF',
+        'dark-tertiary': '#FFB68E',
+        'dark-on-tertiary': '#532200',
+        'dark-tertiary-container': '#4D1F00',
+        'dark-on-tertiary-container': '#FFDBCA',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131314',
+        'dark-on-background': '#E4E2E3',
+        'dark-surface': '#131314',
+        'dark-surface-dim': '#131314',
+        'dark-surface-bright': '#39393A',
+        'dark-surface-container-lowest': '#0D0E0F',
+        'dark-surface-container-low': '#1B1C1C',
+        'dark-surface-container': '#1F2021',
+        'dark-surface-container-high': '#292A2B',
+        'dark-surface-container-highest': '#343536',
+        'dark-on-surface': '#E4E2E3',
+        'dark-surface-variant': '#43474B',
+        'dark-on-surface-variant': '#C3C7CB',
+        'dark-outline': '#8D9196',
+        'dark-outline-variant': '#43474B',
+        'dark-inverse-surface': '#E4E2E3',
+        'dark-inverse-on-surface': '#303031',
+        'dark-inverse-primary': '#50606E',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '10px',
+        'lg': '14px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Red+Hat+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="min-h-[884px] bg-light-surface text-light-on-surface font-body antialiased pb-28" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <!-- Mobile Task Flow Header -->
+  <header class="sticky top-0 z-40 border-b border-light-outline-variant bg-light-surface-container-lowest">
+    <div class="flex items-center justify-between gap-3 px-4 py-3">
+      <a href="#katalog" class="inline-flex items-center gap-1.5 text-label-lg text-brand-slate">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        <span data-design-text-token="label-lg">Keranjang</span>
+      </a>
+      <span data-design-text-token="label-md" class="text-label-md text-light-on-surface-variant">Langkah 1 dari 2</span>
+    </div>
+  </header>
+
+  <main class="px-4 py-5 flex flex-col gap-5">
+    <!-- Schedule -->
+    <section class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-4 flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-brand-slate">Jadwal Sewa</h1>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-success-container bg-success-container px-2 py-0.5 rounded-sm">2 Hari</span>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <label class="flex flex-col gap-1">
+          <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface">Mulai</span>
+          <input type="date" value="2026-12-05" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-2 py-2 font-mono text-mono-sm text-light-on-surface">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface">Selesai</span>
+          <input type="date" value="2026-12-07" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-2 py-2 font-mono text-mono-sm text-light-on-surface">
+        </label>
+      </div>
+    </section>
+
+    <!-- Cart Items -->
+    <section class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest divide-y divide-light-outline-variant">
+      <div class="p-4">
+        <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-brand-slate">Daftar Alat (2)</h2>
+      </div>
+      <div class="p-4 flex items-center gap-3">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCr17dO5MipJ8c9_384dKRHHMkAkCI2K6hG7UiIY9RFrmnw2VkxAQHPhuSAPeyliKxyI7K9V2pegoXsI7E4C149QhbRTkJLFI62uMDUi4SpQoZbn6vOT2CZxmE6sncKO8Lcid6SueKGgyduos2IxNGyW-8QgClK51AU3HpB7zOGXVkJFkH22tLkN83cqGIwU6Ey2X3h09oCBIoFFrcvHfQnDr6VSQL9-Y2wcQ4Rwg-oxKpYfxh1KsUw" alt="Sony FX3" class="h-16 w-20 rounded-sm object-cover bg-light-surface-container-low shrink-0">
+        <div class="flex-1 min-w-0">
+          <h3 data-design-text-token="label-lg" class="text-label-lg text-light-on-surface">Sony FX3 Full-Frame</h3>
+          <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">1 unit · Rp 900.000</p>
+        </div>
+      </div>
+      <div class="p-4 flex items-center gap-3">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDSzJiT155uq6ntr8vxV-zXYsyZb1SCI_J8So7_aPAGAeE2AuinE0wqGPWkIy_8Lxwmozx4Otl95fTWrlsbyNyE5VC7KjQBGB5NGri3fkMDyddw3whpBkdJeRKDuaf8qS6qAJKhe26rpRIWsP2pk2qstwOli1DBET_Tye47tF9QngQ77bQW_NSgR-noVZnOT7zUwamjx8pBcxhWag18Tf0yAoRswsJJxlWG-_rR9VA9h7-z84B91zFXJwjI" alt="Sigma 24-70mm" class="h-16 w-20 rounded-sm object-cover bg-light-surface-container-low shrink-0">
+        <div class="flex-1 min-w-0">
+          <h3 data-design-text-token="label-lg" class="text-label-lg text-light-on-surface">Sigma 24-70mm f/2.8</h3>
+          <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">1 unit · Rp 350.000</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customer Info -->
+    <section class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-4 flex flex-col gap-3">
+      <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-brand-slate">Data Penyewa</h2>
+      <label class="flex flex-col gap-1">
+        <span data-design-text-token="label-md" class="text-label-md text-light-on-surface">Nama Lengkap</span>
+        <input type="text" value="Raka Pratama" class="rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-body-md text-light-on-surface">
+      </label>
+      <label class="flex flex-col gap-1">
+        <span data-design-text-token="label-md" class="text-label-md text-light-on-surface">WhatsApp</span>
+        <input type="tel" value="+62 812-3456-7890" class="rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-mono text-mono-md text-light-on-surface">
+      </label>
+    </section>
+  </main>
+
+  <!-- Sticky Bottom Summary & CTA -->
+  <div class="fixed bottom-0 inset-x-0 z-40 border-t border-light-outline-variant bg-light-surface-container-lowest px-4 py-3 shadow-lg flex items-center justify-between gap-3">
+    <div class="flex flex-col">
+      <span data-design-text-token="label-sm" class="text-label-sm text-on-success-container">Diskon 15% aktif</span>
+      <span data-design-text-token="title-lg" class="font-mono text-title-lg text-brand-slate font-semibold tabular-nums whitespace-nowrap">Rp 1.062.500</span>
+    </div>
+    <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="flex-1 inline-flex items-center justify-center rounded-sm bg-tungsten-amber px-4 py-2.5 text-light-on-tertiary shadow-sm">
+      <span data-design-text-token="label-lg" class="text-label-lg">Buat Pesanan</span>
+    </button>
+  </div>
+
+
+</body></html>

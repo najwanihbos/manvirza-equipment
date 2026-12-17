@@ -1,0 +1,26 @@
+# Environment & Secrets
+.env
+.env.*
+config/.env.php
+!.env.example
+!config/.env.example.php
+
+# Vercel
+.vercel
+
+# Dependencies & Build Outputs
+node_modules/
+vendor/
+dist/
+build/
+.next/
+
+# OS & Editor Temporary Files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.tmp
+*.swp
+.vscode/
+.idea/

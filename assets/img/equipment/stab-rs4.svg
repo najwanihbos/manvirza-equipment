@@ -1,0 +1,13 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E2E8F0" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="400" height="300" fill="#F1F5F9"/>
+  <rect width="400" height="300" fill="url(#grid)" opacity="0.6"/>
+  <rect x="192" y="145" width="16" height="82" rx="6" fill="#1E293B"/><path d="M150 140 L150 96 L250 96 L250 145" fill="none" stroke="#334155" stroke-width="8" stroke-linejoin="round"/><rect x="172" y="108" width="56" height="36" rx="6" fill="#0F172A" stroke="#D97706" stroke-width="2"/><line x1="160" y1="227" x2="240" y2="227" stroke="#475569" stroke-width="6" stroke-linecap="round"/>
+  <rect x="24" y="246" width="352" height="34" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="36" y="268" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1E2E3A">DJI RONIN RS4</text>
+  <text x="364" y="268" text-anchor="end" font-family="monospace" font-size="11" font-weight="600" fill="#D97706">4.5KG</text>
+</svg>

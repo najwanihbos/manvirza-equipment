@@ -1,0 +1,13 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E2E8F0" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="400" height="300" fill="#F1F5F9"/>
+  <rect width="400" height="300" fill="url(#grid)" opacity="0.6"/>
+  <rect x="105" y="106" width="135" height="84" rx="6" fill="#1E2E3A"/><path d="M240 124 L286 124 L302 154 L302 190 L240 190 Z" fill="#334155"/><circle cx="145" cy="194" r="18" fill="#0F172A" stroke="#94A3B8" stroke-width="4"/><circle cx="270" cy="194" r="18" fill="#0F172A" stroke="#94A3B8" stroke-width="4"/>
+  <rect x="24" y="246" width="352" height="34" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="36" y="268" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1E2E3A">GRANMAX BOX + DRIVER</text>
+  <text x="364" y="268" text-anchor="end" font-family="monospace" font-size="11" font-weight="600" fill="#D97706">ARMADA</text>
+</svg>
