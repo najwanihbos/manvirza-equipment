@@ -111,9 +111,10 @@ $flashes = get_flashes();
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><?= $mode === 'register' ? 'Daftar Akun' : 'Masuk' ?> — MANVIRZA Equipment</title>
-  <link rel="stylesheet" href="<?= e(app_url('assets/css/app.css')) ?>">
+  <link rel="stylesheet" href="<?= e(app_url('assets/css/app.css?v=2')) ?>">
 </head>
 <body class="flex items-center justify-center p-6" style="min-height:100vh">
+  <?php require __DIR__ . '/includes/loading_screen.php'; ?>
   <main class="card p-8 flex flex-col gap-5" style="width:100%;max-width:460px;box-shadow:var(--shadow-md)">
     <div class="flex flex-col items-center text-center gap-3">
       <a href="<?= e(app_url()) ?>">
@@ -243,7 +244,7 @@ $flashes = get_flashes();
       <a href="<?= e(app_url()) ?>" class="text-secondary-link">← Kembali ke Beranda Katalog</a>
     </p>
   </main>
-  <script src="<?= e(app_url('assets/js/app.js')) ?>"></script>
+  <script src="<?= e(app_url('assets/js/app.js?v=2')) ?>"></script>
 </body>
 </html>
 

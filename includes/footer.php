@@ -39,7 +39,7 @@ $cs = company_settings();
     </div>
   </footer>
 
-  <script src="<?= e(app_url('assets/js/app.js')) ?>"></script>
+  <script src="<?= e(app_url('assets/js/app.js?v=2')) ?>"></script>
 </body>
 </html>
 

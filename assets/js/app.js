@@ -4,6 +4,86 @@
 (function () {
   'use strict';
 
+  // 0. Global Page Loading Screen (MANVIRZA Logo)
+  var pageLoader = document.getElementById('mvz-page-loader');
+  var loaderTimer = null;
+
+  function showPageLoader() {
+    if (!pageLoader) return;
+    clearTimeout(loaderTimer);
+    pageLoader.classList.add('is-visible');
+    // Failsafe agar tidak pernah macet bila navigasi dibatalkan/file diunduh
+    loaderTimer = setTimeout(hidePageLoader, 8000);
+  }
+
+  function hidePageLoader() {
+    if (!pageLoader) return;
+    clearTimeout(loaderTimer);
+    pageLoader.classList.remove('is-visible');
+  }
+
+  if (pageLoader) {
+    // Pastikan segera tertutup setelah DOM siap atau halaman kembali dari BFCache
+    if (document.readyState === 'complete') {
+      setTimeout(hidePageLoader, 160);
+    } else {
+      window.addEventListener('load', function () {
+        setTimeout(hidePageLoader, 160);
+      });
+      document.addEventListener('DOMContentLoaded', function () {
+        setTimeout(hidePageLoader, 450);
+      });
+      // Failsafe untuk halaman dengan aset eksternal lambat
+      setTimeout(hidePageLoader, 2500);
+    }
+
+    window.addEventListener('pageshow', function () {
+      hidePageLoader();
+    });
+
+    // Tampilkan loading screen saat mengklik menu atau tautan navigasi internal
+    document.addEventListener('click', function (e) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var link = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!link) return;
+
+      var href = link.getAttribute('href') || '';
+      if (
+        !href ||
+        href.charAt(0) === '#' ||
+        href.indexOf('javascript:') === 0 ||
+        href.indexOf('mailto:') === 0 ||
+        href.indexOf('tel:') === 0 ||
+        link.hasAttribute('download') ||
+        link.hasAttribute('data-no-loader') ||
+        (link.getAttribute('target') && link.getAttribute('target') !== '_self') ||
+        href.indexOf('export=csv') !== -1
+      ) {
+        return;
+      }
+
+      try {
+        var dest = new URL(link.href, window.location.href);
+        if (dest.origin !== window.location.origin) return;
+        if (dest.pathname === window.location.pathname && dest.search === window.location.search && dest.hash) return;
+      } catch (err) {
+        return;
+      }
+
+      showPageLoader();
+    });
+
+    // Tampilkan loading screen saat submit form (pencarian, login, checkout, konsol admin)
+    document.addEventListener('submit', function (e) {
+      if (e.defaultPrevented) return;
+      var form = e.target;
+      if (!form || form.tagName !== 'FORM') return;
+      if (form.hasAttribute('data-no-loader') || (form.target && form.target !== '_self')) return;
+      if (typeof form.checkValidity === 'function' && !form.checkValidity()) return;
+      showPageLoader();
+    });
+  }
+
   // 1. Mobile Navigation Drawer
   var openMenuBtn = document.getElementById('mobile-menu-open');
   var closeMenuBtn = document.getElementById('mobile-menu-close');

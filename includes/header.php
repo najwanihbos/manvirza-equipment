@@ -24,9 +24,10 @@ $flashes = get_flashes();
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><?= e($pageTitle) ?></title>
-  <link rel="stylesheet" href="<?= e(app_url('assets/css/app.css')) ?>">
+  <link rel="stylesheet" href="<?= e(app_url('assets/css/app.css?v=2')) ?>">
 </head>
 <body class="<?= e($bodyExtraClass) ?>">
+  <?php require __DIR__ . '/loading_screen.php'; ?>
   <a href="#main-content" class="sr-only skip-link">Langsung ke konten utama</a>
 
 <?php if ($taskFlow !== null): ?>

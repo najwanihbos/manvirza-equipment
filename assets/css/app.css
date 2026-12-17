@@ -518,9 +518,173 @@ h1, h2, h3, p { overflow-wrap: break-word; }
 .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sticky-summary { position: sticky; top: 88px; }
 
+/* Global Page Loading Screen (MANVIRZA Logo + Tungsten Spinner) */
+@property --mvz-arc-start {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@property --mvz-arc-end {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 158deg;
+}
+@property --mvz-dash-anim {
+  syntax: "*";
+  inherits: false;
+  initial-value: , mvz-loader-dash 2.4s ease-in-out infinite;
+}
+
+.mvz-page-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(180, 83, 9, 0.16), transparent 56%),
+    rgba(15, 23, 42, 0.96);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 220ms ease-out, visibility 220ms ease-out;
+}
+.mvz-page-loader.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.mvz-loader-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+}
+
+.mvz-loader-logo {
+  height: 50px;
+  width: auto;
+  max-width: min(260px, 72vw);
+  object-fit: contain;
+  filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.35));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mvz-page-loader.is-visible .mvz-loader-logo {
+    animation: mvz-logo-pulse 1.8s ease-in-out infinite;
+  }
+}
+
+.mvz-loader-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  border-radius: var(--radius-full);
+  background: rgba(30, 46, 58, 0.72);
+  border: 1px solid rgba(211, 229, 245, 0.14);
+}
+
+.mvz-loader-text {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--dark-on-surface);
+}
+
+progress.mvz-loader-spinner:indeterminate::-webkit-progress-bar,
+progress.mvz-loader-spinner:indeterminate::-webkit-progress-value,
+progress.mvz-loader-spinner:indeterminate::-moz-progress-bar,
+progress.mvz-loader-spinner:indeterminate::slider-fill {
+  display: none;
+  background: none;
+}
+
+progress.mvz-loader-spinner:indeterminate {
+  --_from: calc(90deg + var(--mvz-arc-start, 0deg));
+  --_to: calc(90deg + var(--mvz-arc-end, 158deg));
+  --size: 20px;
+  --thickness: 2.5px;
+  --spinner-color: var(--tungsten-amber-bright);
+  --track-color: rgba(211, 229, 245, 0.18);
+  --_mvz-spin-dur: 1.15s;
+
+  position: relative;
+  width: var(--size);
+  height: var(--size);
+  flex-shrink: 0;
+  border-radius: 50%;
+  appearance: none;
+  background: conic-gradient(
+      from var(--_from),
+      var(--spinner-color) calc(var(--_to) - var(--_from)),
+      transparent 0
+    )
+    var(--track-color);
+  border: 0;
+  animation:
+    mvz-loader-spin var(--_mvz-spin-dur) linear infinite
+    var(--mvz-dash-anim, );
+}
+
+@supports (background-clip: border-area) {
+  progress.mvz-loader-spinner:indeterminate {
+    background-clip: border-area;
+    border: var(--thickness) solid transparent;
+    background-origin: border-box;
+  }
+}
+
+@supports not (background-clip: border-area) {
+  progress.mvz-loader-spinner:indeterminate {
+    --clip-boundary: calc(100% - var(--thickness));
+    mask-image: radial-gradient(
+      farthest-side,
+      transparent var(--clip-boundary),
+      black var(--clip-boundary)
+    );
+  }
+}
+
+@media (forced-colors: active) {
+  progress.mvz-loader-spinner:indeterminate {
+    forced-color-adjust: none;
+    --spinner-color: CanvasText;
+    --track-color: Canvas;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  progress.mvz-loader-spinner:indeterminate {
+    --_mvz-spin-dur: 6s;
+    --mvz-dash-anim: ;
+    --mvz-arc-end: 158deg;
+  }
+}
+
+@keyframes mvz-loader-spin {
+  to { rotate: 1turn; }
+}
+
+@keyframes mvz-loader-dash {
+  from { --mvz-arc-start: 0deg; --mvz-arc-end: 12deg; }
+  50%  { --mvz-arc-start: 100deg; --mvz-arc-end: 358deg; }
+  to   { --mvz-arc-start: 360deg; --mvz-arc-end: 372deg; }
+}
+
+@keyframes mvz-logo-pulse {
+  0%, 100% { opacity: 0.92; transform: scale(1); }
+  50%      { opacity: 1; transform: scale(1.025); }
+}
+
 /* Print Stylesheet (Untuk Cetak Invoice & Laporan) */
 @media print {
-  .no-print, .site-header, .site-footer, .admin-sidebar, .mobile-sticky-bar, .toast-stack { display: none !important; }
+  .no-print, .site-header, .site-footer, .admin-sidebar, .mobile-sticky-bar, .toast-stack, .mvz-page-loader { display: none !important; }
   body { background: #fff; color: #000; }
   .card { box-shadow: none; border-color: #cbd5e1; }
 }

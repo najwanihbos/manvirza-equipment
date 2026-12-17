@@ -21,9 +21,10 @@ function render_admin_header(string $pageTitle, string $activeMenu, string $head
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><?= e($pageTitle) ?> — Konsol MANVIRZA</title>
-  <link rel="stylesheet" href="<?= e(app_url('assets/css/app.css')) ?>">
+  <link rel="stylesheet" href="<?= e(app_url('assets/css/app.css?v=2')) ?>">
 </head>
 <body>
+  <?php require __DIR__ . '/loading_screen.php'; ?>
   <a href="#main-content" class="sr-only skip-link">Langsung ke konten utama</a>
 
   <div class="admin-shell">
@@ -177,7 +178,7 @@ function render_admin_footer(): void
       </main>
     </div>
   </div>
-  <script src="<?= e(app_url('assets/js/app.js')) ?>"></script>
+  <script src="<?= e(app_url('assets/js/app.js?v=2')) ?>"></script>
 </body>
 </html>
     <?php

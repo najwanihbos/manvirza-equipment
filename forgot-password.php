@@ -68,9 +68,10 @@ $flashes = get_flashes();
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pemulihan Password — MANVIRZA Equipment</title>
-  <link rel="stylesheet" href="<?= e(app_url('assets/css/app.css')) ?>">
+  <link rel="stylesheet" href="<?= e(app_url('assets/css/app.css?v=2')) ?>">
 </head>
 <body class="flex items-center justify-center p-6" style="min-height:100vh">
+  <?php require __DIR__ . '/includes/loading_screen.php'; ?>
   <main class="card p-8 flex flex-col gap-5" style="width:100%;max-width:440px">
     <div class="text-center flex flex-col items-center gap-2">
       <img src="<?= e(app_url('assets/img/logo-blue.png')) ?>" alt="Manvirza" style="height:36px;width:auto">
@@ -121,6 +122,7 @@ $flashes = get_flashes();
       <a href="<?= e(app_url('login.php')) ?>" class="text-secondary-link">← Kembali ke Halaman Masuk</a>
     </p>
   </main>
+  <script src="<?= e(app_url('assets/js/app.js?v=2')) ?>"></script>
 </body>
 </html>
 
