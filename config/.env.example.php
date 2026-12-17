@@ -12,7 +12,9 @@ return [
     'DB_CHARSET' => 'utf8mb4',
     'DB_SSL'     => 'false',
     'DB_SSL_CA'  => '',
-    'APP_ENV'    => 'local',
-    'APP_NAME'   => 'MANVIRZA Equipment',
-    'BASE_URL'   => '/manvirzaequipmentproject',
+    'APP_ENV'        => 'local',
+    'APP_NAME'       => 'MANVIRZA Equipment',
+    'BASE_URL'       => '/manvirzaequipmentproject',
+    'GEMINI_API_KEY' => '',
+    'GEMINI_MODEL'   => 'gemini-3.5-flash-lite',
 ];

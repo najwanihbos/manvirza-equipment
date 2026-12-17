@@ -33,7 +33,8 @@ $cs = company_settings();
 $waDigits = $cs['whatsapp_digits'] ?? '6281533338083';
 $waDisplay = $cs['phone_whatsapp'] ?? '+62 815-3333-8083';
 
-$pageTitle = 'AI Assistant — MANVIRZA Equipment';
+$hasGemini = AssistantService::isApiConfigured();
+$pageTitle = 'Manvirza AI — MANVIRZA Equipment';
 $activeNav = 'assistant';
 require __DIR__ . '/includes/header.php';
 ?>
@@ -46,7 +47,7 @@ require __DIR__ . '/includes/header.php';
         <?= icon('smart_toy', 'w-6 h-6') ?>
       </div>
       <div>
-        <h1 class="text-title-lg" style="margin:0;color:var(--dark-on-surface)">AI Assistant MANVIRZA</h1>
+        <h1 class="text-title-lg" style="margin:0;color:var(--dark-on-surface)">Manvirza AI</h1>
         <p class="text-body-sm" style="margin:2px 0 0;color:var(--light-on-primary-container)">
           Menjawab berdasarkan Knowledge Base resmi (Pricelist Oct 2026, SOP, Katalog &amp; Manual).
         </p>
@@ -54,12 +55,12 @@ require __DIR__ . '/includes/header.php';
     </div>
     <span class="status-badge" style="background:var(--brand-obsidian);color:var(--dark-secondary);border-color:var(--dark-outline-variant)">
       <span class="status-dot" style="background:var(--dark-secondary)"></span>
-      <span>Terhubung ke Basis Pengetahuan</span>
+      <span><?= $hasGemini ? 'Manvirza AI · Terhubung ke Gemini & Basis Pengetahuan' : 'Terhubung ke Basis Pengetahuan' ?></span>
     </span>
   </div>
 
   <!-- Conversation Thread -->
-  <section aria-label="Percakapan AI Assistant" aria-live="polite" class="card p-6 flex flex-col gap-5">
+  <section aria-label="Percakapan Manvirza AI" aria-live="polite" class="card p-6 flex flex-col gap-5">
     <?php if (empty($messages)): ?>
       <div class="flex items-start gap-3">
         <div class="rounded-sm flex items-center justify-center shrink-0" style="width:34px;height:34px;background:var(--light-secondary-container);color:var(--light-on-secondary-container)">
@@ -67,7 +68,7 @@ require __DIR__ . '/includes/header.php';
         </div>
         <div class="rounded-lg p-4 flex flex-col gap-2" style="max-width:600px;background:var(--surface-low);border:1px solid var(--outline-variant)">
           <p class="text-body-md" style="margin:0">
-            Halo! Saya asisten digital resmi <strong>MANVIRZA Equipment</strong>. Silakan tanyakan harga sewa (Pricelist Oct 2026), kelengkapan unit, syarat sewa mahasiswa, jadwal pengambilan, ketentuan DP 50% / denda, atau ketersediaan alat saat ini.
+            Halo! Saya <strong>Manvirza AI</strong>, asisten digital resmi <strong>MANVIRZA Equipment</strong>. Silakan tanyakan harga sewa (Pricelist Oct 2026), kelengkapan unit, syarat sewa mahasiswa, jadwal pengambilan, ketentuan DP 50% / denda, atau rekomendasi paket alat sesuai kebutuhan produksi Anda.
           </p>
         </div>
       </div>

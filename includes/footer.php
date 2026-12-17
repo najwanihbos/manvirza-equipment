@@ -20,7 +20,7 @@ $cs = company_settings();
         <h3 class="text-label-lg" style="color:var(--dark-on-surface);margin:0 0 4px">Layanan</h3>
         <a href="<?= e(app_url('catalog.php')) ?>" class="text-body-sm" style="color:var(--dark-on-surface-variant)">Katalog Peralatan</a>
         <a href="<?= e(app_url('promotions.php')) ?>" class="text-body-sm" style="color:var(--dark-on-surface-variant)">Informasi Promo</a>
-        <a href="<?= e(app_url('assistant.php')) ?>" class="text-body-sm" style="color:var(--dark-on-surface-variant)">AI Assistant &amp; SOP</a>
+        <a href="<?= e(app_url('assistant.php')) ?>" class="text-body-sm" style="color:var(--dark-on-surface-variant)">Manvirza AI &amp; SOP</a>
         <a href="<?= e(app_url('about.php')) ?>" class="text-body-sm" style="color:var(--dark-on-surface-variant)">Tentang &amp; Syarat Sewa</a>
       </div>
 

@@ -77,7 +77,7 @@ $flashes = get_flashes();
         <a href="<?= e(app_url('promotions.php')) ?>" class="nav-link <?= $activeNav === 'promotions' ? 'active' : '' ?>" <?= $activeNav === 'promotions' ? 'aria-current="page"' : '' ?>>Promo</a>
         <a href="<?= e(app_url('assistant.php')) ?>" class="nav-link nav-link-ai <?= $activeNav === 'assistant' ? 'active' : '' ?>" <?= $activeNav === 'assistant' ? 'aria-current="page"' : '' ?>>
           <?= icon('smart_toy', 'w-4 h-4') ?>
-          <span>AI Assistant</span>
+          <span>Manvirza AI</span>
         </a>
         <a href="<?= e(app_url('about.php')) ?>" class="nav-link <?= $activeNav === 'about' ? 'active' : '' ?>" <?= $activeNav === 'about' ? 'aria-current="page"' : '' ?>>Tentang &amp; SOP</a>
         <a href="<?= e(app_url('contact.php')) ?>" class="nav-link <?= $activeNav === 'contact' ? 'active' : '' ?>" <?= $activeNav === 'contact' ? 'aria-current="page"' : '' ?>>Kontak</a>
@@ -129,7 +129,7 @@ $flashes = get_flashes();
       <a href="<?= e(app_url()) ?>" class="nav-link <?= $activeNav === 'home' ? 'active' : '' ?>">Beranda</a>
       <a href="<?= e(app_url('catalog.php')) ?>" class="nav-link <?= $activeNav === 'catalog' ? 'active' : '' ?>">Katalog Alat</a>
       <a href="<?= e(app_url('promotions.php')) ?>" class="nav-link <?= $activeNav === 'promotions' ? 'active' : '' ?>">Promo</a>
-      <a href="<?= e(app_url('assistant.php')) ?>" class="nav-link nav-link-ai <?= $activeNav === 'assistant' ? 'active' : '' ?>">AI Assistant</a>
+      <a href="<?= e(app_url('assistant.php')) ?>" class="nav-link nav-link-ai <?= $activeNav === 'assistant' ? 'active' : '' ?>">Manvirza AI</a>
       <a href="<?= e(app_url('about.php')) ?>" class="nav-link <?= $activeNav === 'about' ? 'active' : '' ?>">Tentang &amp; SOP</a>
       <a href="<?= e(app_url('contact.php')) ?>" class="nav-link <?= $activeNav === 'contact' ? 'active' : '' ?>">Kontak</a>
       <a href="<?= e(app_url('cart.php')) ?>" class="nav-link">Keranjang (<?= $cartQty ?>)</a>

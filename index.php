@@ -229,7 +229,7 @@ require __DIR__ . '/includes/header.php';
       <div class="bg-brand-slate rounded-lg p-6 flex flex-col gap-4" style="box-shadow:var(--shadow-md)">
         <div class="flex items-center gap-2" style="color:var(--dark-secondary)">
           <?= icon('smart_toy', 'w-6 h-6') ?>
-          <span class="text-label-lg">AI Assistant Manvirza</span>
+          <span class="text-label-lg">Manvirza AI</span>
         </div>
         <h3 class="text-headline-md" style="margin:0;color:#fff">Butuh rekomendasi rig atau info SOP sewa?</h3>
         <p class="text-body-md" style="margin:0;color:var(--light-on-primary-container)">
@@ -238,7 +238,7 @@ require __DIR__ . '/includes/header.php';
         <div class="mt-2">
           <a href="<?= e(app_url('assistant.php')) ?>" class="btn btn-outline" style="color:var(--brand-slate)">
             <?= icon('chat', 'w-4 h-4') ?>
-            <span>Mulai Tanya AI Assistant</span>
+            <span>Mulai Tanya Manvirza AI</span>
           </a>
         </div>
       </div>

@@ -57,7 +57,7 @@ require __DIR__ . '/includes/header.php';
           <?= icon('chat', 'w-4 h-4') ?>
           <span>Chat WhatsApp</span>
         </a>
-        <a href="<?= e(app_url('assistant.php')) ?>" class="btn btn-outline">Tanya AI Assistant</a>
+        <a href="<?= e(app_url('assistant.php')) ?>" class="btn btn-outline">Tanya Manvirza AI</a>
       </div>
     </div>
   </div>

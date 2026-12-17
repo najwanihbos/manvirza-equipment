@@ -158,7 +158,7 @@ require __DIR__ . '/includes/header.php';
 
           <a href="<?= e(app_url('assistant.php?q=' . urlencode('Jelaskan kelengkapan dan tarif ' . $item['name']))) ?>" class="btn btn-cobalt">
             <?= icon('smart_toy', 'w-5 h-5') ?>
-            <span>Tanya AI</span>
+            <span>Tanya Manvirza AI</span>
           </a>
         </div>
       </form>
