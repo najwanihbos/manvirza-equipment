@@ -60,6 +60,9 @@ date_default_timezone_set('Asia/Jakarta');
  */
 function app_url(string $path = ''): string
 {
+    if (preg_match('#^(https?://|data:)#i', $path)) {
+        return $path;
+    }
     $path = ltrim($path, '/');
     return $path === '' ? BASE_URL . '/' : BASE_URL . '/' . $path;
 }

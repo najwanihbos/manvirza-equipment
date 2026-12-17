@@ -361,3 +361,10 @@ CREATE TABLE `company_settings` (
   `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+CREATE TABLE `php_sessions` (
+  `id` VARCHAR(128) NOT NULL PRIMARY KEY,
+  `data` MEDIUMBLOB NOT NULL,
+  `updated_at` INT UNSIGNED NOT NULL,
+  KEY `idx_php_sessions_updated` (`updated_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+

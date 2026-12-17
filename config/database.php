@@ -6,12 +6,21 @@
 
 require_once __DIR__ . '/app.php';
 
-function db(): PDO
+/**
+ * Mengembalikan instance PDO jika koneksi berhasil, atau null jika gagal (tanpa menghentikan skrip).
+ */
+function try_db(): ?PDO
 {
     static $pdo = null;
+    static $attempted = false;
+
     if ($pdo instanceof PDO) {
         return $pdo;
     }
+    if ($attempted) {
+        return null;
+    }
+    $attempted = true;
 
     $envFile = __DIR__ . '/.env.php';
     $localEnv = file_exists($envFile) ? require $envFile : [];
@@ -30,6 +39,7 @@ function db(): PDO
         PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
         PDO::ATTR_EMULATE_PREPARES   => false,
+        PDO::ATTR_TIMEOUT            => 5,
     ];
 
     if ($sslCa !== '') {
@@ -55,10 +65,19 @@ function db(): PDO
         $pdo = new PDO($dsn, $user, $pass, $options);
     } catch (PDOException $e) {
         error_log('Database connection error: ' . $e->getMessage());
-        http_response_code(503);
-        die('Maaf, layanan database sedang tidak dapat diakses. Silakan periksa konfigurasi koneksi database Anda.');
+        $pdo = null;
     }
 
     return $pdo;
+}
+
+function db(): PDO
+{
+    $pdo = try_db();
+    if ($pdo instanceof PDO) {
+        return $pdo;
+    }
+    http_response_code(503);
+    die('Maaf, layanan database sedang tidak dapat diakses. Silakan periksa konfigurasi koneksi database Anda.');
 }
 

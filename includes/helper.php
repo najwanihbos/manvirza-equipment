@@ -218,11 +218,26 @@ function handle_upload(array $file, string $targetDir, string $relativePrefix, a
         return ['ok' => false, 'error' => 'Isi file tidak sesuai dengan ekstensi (' . e($mime) . ').'];
     }
 
+    $filename = date('Ymd_His') . '_' . bin2hex(random_bytes(5)) . '.' . $ext;
+    $relativePath = rtrim($relativePrefix, '/') . '/' . $filename;
+
+    // Jika berjalan di Vercel dengan BLOB_READ_WRITE_TOKEN, simpan ke Vercel Blob agar persisten
+    $blobToken = function_exists('app_env') ? (string) app_env('BLOB_READ_WRITE_TOKEN', '') : '';
+    if ($blobToken !== '') {
+        $blobUrl = upload_to_vercel_blob($file['tmp_name'], $relativePath, $mime, $blobToken);
+        if ($blobUrl !== null) {
+            return [
+                'ok'   => true,
+                'path' => $blobUrl,
+            ];
+        }
+        return ['ok' => false, 'error' => 'Gagal mengunggah file ke Vercel Blob Storage.'];
+    }
+
     if (!is_dir($targetDir)) {
         mkdir($targetDir, 0775, true);
     }
 
-    $filename = date('Ymd_His') . '_' . bin2hex(random_bytes(5)) . '.' . $ext;
     $destPath = rtrim($targetDir, '/\\') . DIRECTORY_SEPARATOR . $filename;
 
     if (!move_uploaded_file($file['tmp_name'], $destPath)) {
@@ -231,8 +246,54 @@ function handle_upload(array $file, string $targetDir, string $relativePrefix, a
 
     return [
         'ok'   => true,
-        'path' => rtrim($relativePrefix, '/') . '/' . $filename,
+        'path' => $relativePath,
     ];
+}
+
+/**
+ * Mengunggah file biner ke Vercel Blob REST API menggunakan BLOB_READ_WRITE_TOKEN.
+ */
+function upload_to_vercel_blob(string $tmpPath, string $blobPath, string $mime, string $token): ?string
+{
+    $body = @file_get_contents($tmpPath);
+    if ($body === false) {
+        return null;
+    }
+
+    $encodedPath = implode('/', array_map('rawurlencode', explode('/', ltrim($blobPath, '/'))));
+    $endpoint = 'https://blob.vercel-storage.com/' . $encodedPath;
+
+    $headers = [
+        'Authorization: Bearer ' . $token,
+        'x-api-version: 7',
+        'x-content-type: ' . $mime,
+        'x-vercel-blob-access: public',
+        'Content-Type: ' . $mime,
+    ];
+
+    $ctx = stream_context_create([
+        'http' => [
+            'method'        => 'PUT',
+            'header'        => implode("\r\n", $headers) . "\r\n",
+            'content'       => $body,
+            'ignore_errors' => true,
+            'timeout'       => 20,
+        ],
+    ]);
+
+    $response = @file_get_contents($endpoint, false, $ctx);
+    if ($response === false) {
+        error_log('Vercel Blob upload failed: empty HTTP response');
+        return null;
+    }
+
+    $data = json_decode($response, true);
+    if (!is_array($data) || empty($data['url'])) {
+        error_log('Vercel Blob upload failed: ' . $response);
+        return null;
+    }
+
+    return (string) $data['url'];
 }
 
 /**

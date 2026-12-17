@@ -6,9 +6,65 @@
 require_once __DIR__ . '/../config/database.php';
 
 if (session_status() === PHP_SESSION_NONE) {
+    if (APP_ENV !== 'local' || app_env('VERCEL') !== null) {
+        $sessionPdo = try_db();
+        if ($sessionPdo instanceof PDO) {
+            try {
+                $sessionPdo->exec(
+                    'CREATE TABLE IF NOT EXISTS `php_sessions` (
+                        `id` VARCHAR(128) NOT NULL PRIMARY KEY,
+                        `data` MEDIUMBLOB NOT NULL,
+                        `updated_at` INT UNSIGNED NOT NULL,
+                        KEY `idx_php_sessions_updated` (`updated_at`)
+                    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci'
+                );
+                $handler = new class($sessionPdo) implements SessionHandlerInterface {
+                    public function __construct(private PDO $pdo) {}
+                    public function open(string $path, string $name): bool { return true; }
+                    public function close(): bool { return true; }
+                    public function read(string $id): string|false
+                    {
+                        $stmt = $this->pdo->prepare('SELECT data FROM php_sessions WHERE id = ? LIMIT 1');
+                        $stmt->execute([$id]);
+                        $row = $stmt->fetch();
+                        return $row ? (string) $row['data'] : '';
+                    }
+                    public function write(string $id, string $data): bool
+                    {
+                        $stmt = $this->pdo->prepare(
+                            'INSERT INTO php_sessions (id, data, updated_at) VALUES (?, ?, ?)
+                             ON DUPLICATE KEY UPDATE data = VALUES(data), updated_at = VALUES(updated_at)'
+                        );
+                        return $stmt->execute([$id, $data, time()]);
+                    }
+                    public function destroy(string $id): bool
+                    {
+                        $stmt = $this->pdo->prepare('DELETE FROM php_sessions WHERE id = ?');
+                        return $stmt->execute([$id]);
+                    }
+                    public function gc(int $max_lifetime): int|false
+                    {
+                        $stmt = $this->pdo->prepare('DELETE FROM php_sessions WHERE updated_at < ?');
+                        $stmt->execute([time() - $max_lifetime]);
+                        return $stmt->rowCount();
+                    }
+                };
+                session_set_save_handler($handler, true);
+            } catch (Throwable $e) {
+                error_log('DB session handler init skipped: ' . $e->getMessage());
+            }
+        }
+    }
+
     ini_set('session.use_strict_mode', '1');
     ini_set('session.cookie_httponly', '1');
     ini_set('session.cookie_samesite', 'Lax');
+    if (
+        (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+        || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https')
+    ) {
+        ini_set('session.cookie_secure', '1');
+    }
     session_name('MVZ_SESSID');
     session_start();
 }
